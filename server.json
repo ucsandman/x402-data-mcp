@@ -10,9 +10,10 @@
   "version": "0.1.0",
   "packages": [
     {
-      "registryType": "npm",
-      "identifier": "x402-data-mcp",
+      "registryType": "mcpb",
+      "identifier": "https://github.com/ucsandman/x402-data-mcp/releases/download/v0.1.0/x402-data-mcp.mcpb",
       "version": "0.1.0",
+      "fileSha256": "cacdeeff9f94126d2690a7cf043b83a571b0f4b83bb6184f9239d61ca013d265",
       "transport": {
         "type": "stdio"
       },
