@@ -12,10 +12,14 @@ subscription. Your own wallet pays; the key never leaves your machine.
 
 ## Install
 
+Claude Desktop, one click: download `x402-data-mcp.mcpb` from the
+[latest release](https://github.com/ucsandman/x402-data-mcp/releases/latest), open it, and paste your wallet key into
+the extension settings.
+
 Claude Code:
 
 ```bash
-claude mcp add x402-data -e X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_KEY -- npx -y x402-data-mcp
+claude mcp add x402-data -e X402_PRIVATE_KEY=0xYOUR_BASE_WALLET_KEY -- npx -y github:ucsandman/x402-data-mcp
 ```
 
 Claude Desktop (`claude_desktop_config.json`) or Cursor (`~/.cursor/mcp.json`):
@@ -25,7 +29,7 @@ Claude Desktop (`claude_desktop_config.json`) or Cursor (`~/.cursor/mcp.json`):
   "mcpServers": {
     "x402-data": {
       "command": "npx",
-      "args": ["-y", "x402-data-mcp"],
+      "args": ["-y", "github:ucsandman/x402-data-mcp"],
       "env": { "X402_PRIVATE_KEY": "0xYOUR_BASE_WALLET_KEY" }
     }
   }
@@ -90,6 +94,7 @@ npm test            # offline: MCP surface, payment signing against a fake 402, 
 npm run test:live   # unpaid GETs to the live routes: each must answer 402 at the catalog price
 npm run sync        # regenerate src/catalog.ts from the live openapi.json files
 npm run build
+npm run mcpb        # build x402-data-mcp.mcpb for a release
 ```
 
 MIT license.
