@@ -1,0 +1,68 @@
+{
+  "name": "x402-data-mcp",
+  "version": "0.1.0",
+  "description": "MCP server: 23 pay-per-call data tools for AI agents (company enrichment, Google News, YouTube, Telegram, Shopify products, Google Play, Google Trends, jobs, web pages, wallets, NFTs, gas, FX, weather). Pays in USDC on Base via x402, no API key.",
+  "mcpName": "io.github.ucsandman/x402-data-mcp",
+  "type": "module",
+  "bin": {
+    "x402-data-mcp": "dist/index.js"
+  },
+  "main": "dist/server.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "LIVE=1 vitest run test/live.test.ts",
+    "sync": "node scripts/sync-catalog.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "x402",
+    "usdc",
+    "base",
+    "ai-agents",
+    "company-enrichment",
+    "google-news",
+    "youtube",
+    "telegram",
+    "shopify",
+    "google-play",
+    "google-trends",
+    "web-scraping",
+    "pay-per-call"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ucsandman/x402-data-mcp.git"
+  },
+  "homepage": "https://github.com/ucsandman/x402-data-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/ucsandman/x402-data-mcp/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@x402/core": "^2.32.0",
+    "@x402/evm": "^2.32.0",
+    "@x402/fetch": "^2.32.0",
+    "viem": "^2.58.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

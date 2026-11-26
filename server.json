@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ucsandman/x402-data-mcp",
+  "title": "x402 Data for Agents",
+  "description": "Company enrichment, Google News, YouTube, Telegram, store products + 18 more, paid per call via x402",
+  "repository": {
+    "url": "https://github.com/ucsandman/x402-data-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "x402-data-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "X402_PRIVATE_KEY",
+          "description": "Private key of your own Base wallet holding a little USDC. Stays local; signs one exact-price payment per paid call. Without it, tools return the price instead of data.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "X402_MAX_USD",
+          "description": "Highest price in USD the server may pay for one call (default 0.05).",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
