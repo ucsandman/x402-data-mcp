@@ -199,6 +199,20 @@ describe('paid calls', () => {
     expect(rec.calls).toHaveLength(0);
   });
 
+  it('an empty or invalid X402_MAX_USD falls back to the $0.05 default (MCPB passes empty strings)', async () => {
+    for (const v of ['', 'abc', '0']) {
+      const rec = recorder(() => new Response('{}', { status: 402, headers: { 'payment-required': paymentRequired() } }));
+      const client = await connect(rec.f, { X402_MAX_USD: v });
+      const r = await client.callTool({ name: 'enrich_company', arguments: { domain: 'stripe.com' } });
+      expect(resultText(r), `X402_MAX_USD=${v}`).toContain('No wallet is configured');
+      expect(rec.calls).toHaveLength(1);
+    }
+    const rec = recorder(() => new Response('{}'));
+    const client = await connect(rec.f, { X402_MAX_USD: '' });
+    const r = await client.callTool({ name: 'get_google_trends', arguments: { keyword: 'x' } });
+    expect(resultText(r)).not.toContain('above X402_MAX_USD');
+  });
+
   it('upstream failure is reported as not charged', async () => {
     const rec = recorder(() => new Response('{"error":"not_found"}', { status: 404 }));
     const client = await connect(rec.f, { X402_PRIVATE_KEY: generatePrivateKey() });

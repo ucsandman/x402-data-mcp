@@ -54,7 +54,8 @@ function noWalletMessage(t: CatalogTool, wallet: Wallet): string {
 
 async function callPaid(t: CatalogTool, args: Record<string, unknown>, fetchImpl: typeof fetch, env: Options['env']): Promise<CallToolResult> {
   const wallet = walletFromEnv(env ?? {});
-  const maxUsd = Number(env?.X402_MAX_USD ?? DEFAULT_MAX_USD);
+  const parsedMax = Number(env?.X402_MAX_USD);
+  const maxUsd = Number.isFinite(parsedMax) && parsedMax > 0 ? parsedMax : DEFAULT_MAX_USD;
   if (Number(t.priceUsd) > maxUsd) {
     return text(`Refused: this tool costs $${t.priceUsd}, above X402_MAX_USD ($${maxUsd}).`, true);
   }

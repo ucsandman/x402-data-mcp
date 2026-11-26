@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:live": "LIVE=1 vitest run test/live.test.ts",
     "sync": "node scripts/sync-catalog.mjs",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm test",
+    "mcpb": "npm run build && node scripts/build-mcpb.mjs"
   },
   "keywords": [
     "mcp",
@@ -60,7 +61,9 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
     "@types/node": "^26.6.11",
+    "esbuild": "^0.25.12",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
