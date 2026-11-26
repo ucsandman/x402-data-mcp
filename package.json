@@ -20,7 +20,8 @@
     "test:live": "LIVE=1 vitest run test/live.test.ts",
     "sync": "node scripts/sync-catalog.mjs",
     "prepublishOnly": "npm run build && npm test",
-    "mcpb": "npm run build && node scripts/build-mcpb.mjs"
+    "mcpb": "npm run build && node scripts/build-mcpb.mjs",
+    "prepare": "tsc"
   },
   "keywords": [
     "mcp",
